@@ -1,0 +1,61 @@
+.perf-card {
+  background: linear-gradient(135deg, #1b2559 0%, #151a3a 100%);
+  border-radius: 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.perf-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.perf-card__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+
+.perf-card__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.perf-card__tabs {
+  display: inline-flex;
+  background-color: rgba(255, 255, 255, 0.04);
+  padding: 4px;
+  border-radius: 10px;
+  gap: 2px;
+}
+
+.perf-card__tab {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-radius: 8px;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.perf-card__tab:hover {
+  color: var(--text-primary);
+}
+
+.perf-card__tab--active {
+  background: linear-gradient(135deg, #a55dff 0%, #ff5c8a 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(165, 93, 255, 0.35);
+}
+
+.perf-card__chart {
+  width: 100%;
+  margin-top: 4px;
+}
