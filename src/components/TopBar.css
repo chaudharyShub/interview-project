@@ -15,12 +15,12 @@
   letter-spacing: 0.12em;
   font-size: 12px;
   padding: 6px 4px;
-  border-radius: 8px;
+  border-radius: 4px;
   transition: background-color 160ms ease;
 }
 
 .topbar__menu-btn:hover {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--surface-subtle);
 }
 
 .topbar__title {
@@ -38,7 +38,7 @@
   color: var(--text-secondary);
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -46,7 +46,7 @@
 }
 
 .topbar__icon-btn:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--surface-subtle-hover);
   color: var(--text-primary);
 }
 
@@ -55,7 +55,7 @@
   height: 32px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.15);
+  border: 2px solid var(--surface-subtle-hover);
   flex-shrink: 0;
 }
 

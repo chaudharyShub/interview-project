@@ -9,6 +9,7 @@ import {
   Tooltip,
 } from "recharts";
 import { PERFORMANCE_DATA } from "../data/mockData";
+import { useTheme } from "../theme/ThemeContext";
 import "./PerformanceChart.css";
 
 const TABS = ["Accounts", "Purchases", "Sessions"];
@@ -16,6 +17,7 @@ const TABS = ["Accounts", "Purchases", "Sessions"];
 export default function PerformanceChart() {
   const [active, setActive] = useState("Accounts");
   const data = PERFORMANCE_DATA[active];
+  const { chartTokens } = useTheme();
 
   return (
     <section className="perf-card">
@@ -52,21 +54,21 @@ export default function PerformanceChart() {
               </linearGradient>
             </defs>
             <CartesianGrid
-              stroke="rgba(255,255,255,0.06)"
+              stroke={chartTokens.gridLine}
               strokeDasharray="3 3"
               vertical={false}
             />
             <XAxis
               dataKey="month"
-              stroke="#6b7499"
-              tick={{ fontSize: 11, fill: "#6b7499" }}
+              stroke={chartTokens.axisText}
+              tick={{ fontSize: 11, fill: chartTokens.axisText }}
               axisLine={false}
               tickLine={false}
               tickMargin={10}
             />
             <YAxis
-              stroke="#6b7499"
-              tick={{ fontSize: 11, fill: "#6b7499" }}
+              stroke={chartTokens.axisText}
+              tick={{ fontSize: 11, fill: chartTokens.axisText }}
               axisLine={false}
               tickLine={false}
               width={36}
@@ -75,13 +77,13 @@ export default function PerformanceChart() {
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: "#1b2559",
-                border: "1px solid rgba(255,255,255,0.08)",
-                borderRadius: 8,
-                color: "#fff",
+                backgroundColor: chartTokens.tooltipBg,
+                border: `1px solid ${chartTokens.tooltipBorder}`,
+                borderRadius: 4,
+                color: chartTokens.tooltipText,
                 fontSize: 12,
               }}
-              cursor={{ stroke: "rgba(255,255,255,0.15)", strokeWidth: 1 }}
+              cursor={{ stroke: chartTokens.cursorStroke, strokeWidth: 1 }}
             />
             <Line
               type="monotone"

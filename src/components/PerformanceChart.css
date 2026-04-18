@@ -1,9 +1,11 @@
 .perf-card {
-  background: linear-gradient(135deg, #1b2559 0%, #151a3a 100%);
-  border-radius: 16px;
+  background: var(--bg-panel);
+  border-radius: 8px;
   padding: 20px 22px;
   border: 1px solid var(--panel-border);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-card);
+  transition: background-color 220ms ease, border-color 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .perf-card__header {
@@ -30,9 +32,9 @@
 
 .perf-card__tabs {
   display: inline-flex;
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: var(--surface-subtle);
   padding: 4px;
-  border-radius: 10px;
+  border-radius: 6px;
   gap: 2px;
 }
 
@@ -41,7 +43,7 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--text-secondary);
-  border-radius: 8px;
+  border-radius: 4px;
   transition: background 200ms ease, color 200ms ease;
 }
 

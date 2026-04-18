@@ -1,12 +1,14 @@
 .stat-card {
-  background: linear-gradient(135deg, #1b2559 0%, #151a3a 100%);
+  background: var(--bg-panel);
   border: 1px solid var(--panel-border);
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-card);
+  transition: background-color 220ms ease, border-color 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .stat-card__top {
@@ -52,7 +54,7 @@
 .stat-card__divider {
   height: 1px;
   width: 100%;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--divider);
 }
 
 .stat-card__footer {

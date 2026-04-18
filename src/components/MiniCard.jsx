@@ -10,6 +10,7 @@ import {
   Tooltip,
 } from "recharts";
 import { Bell, Tag, TrendingUp } from "lucide-react";
+import { useTheme } from "../theme/ThemeContext";
 import "./MiniCard.css";
 
 const HEADER_ICONS = {
@@ -31,6 +32,22 @@ export default function MiniCard({
   yTicks,
 }) {
   const HeaderIcon = HEADER_ICONS[icon];
+  const { chartTokens } = useTheme();
+
+  const tooltipStyle = {
+    backgroundColor: chartTokens.tooltipBg,
+    border: `1px solid ${chartTokens.tooltipBorder}`,
+    borderRadius: 4,
+    color: chartTokens.tooltipText,
+    fontSize: 12,
+  };
+
+  const axisProps = {
+    stroke: chartTokens.axisText,
+    tick: { fontSize: 10, fill: chartTokens.axisText },
+    axisLine: false,
+    tickLine: false,
+  };
 
   return (
     <div className="mini-card">
@@ -54,36 +71,20 @@ export default function MiniCard({
               margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
             >
               <CartesianGrid
-                stroke="rgba(255,255,255,0.05)"
+                stroke={chartTokens.gridLine}
                 strokeDasharray="3 3"
                 vertical={false}
               />
-              <XAxis
-                dataKey={xKey}
-                stroke="#6b7499"
-                tick={{ fontSize: 10, fill: "#6b7499" }}
-                axisLine={false}
-                tickLine={false}
-                tickMargin={8}
-              />
+              <XAxis dataKey={xKey} {...axisProps} tickMargin={8} />
               <YAxis
-                stroke="#6b7499"
-                tick={{ fontSize: 10, fill: "#6b7499" }}
-                axisLine={false}
-                tickLine={false}
+                {...axisProps}
                 width={30}
                 domain={yDomain}
                 ticks={yTicks}
               />
               <Tooltip
-                contentStyle={{
-                  backgroundColor: "#1b2559",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  borderRadius: 8,
-                  color: "#fff",
-                  fontSize: 12,
-                }}
-                cursor={{ stroke: "rgba(255,255,255,0.15)", strokeWidth: 1 }}
+                contentStyle={tooltipStyle}
+                cursor={{ stroke: chartTokens.cursorStroke, strokeWidth: 1 }}
               />
               <Line
                 type="monotone"
@@ -107,36 +108,20 @@ export default function MiniCard({
                 </linearGradient>
               </defs>
               <CartesianGrid
-                stroke="rgba(255,255,255,0.05)"
+                stroke={chartTokens.gridLine}
                 strokeDasharray="3 3"
                 vertical={false}
               />
-              <XAxis
-                dataKey={xKey}
-                stroke="#6b7499"
-                tick={{ fontSize: 10, fill: "#6b7499" }}
-                axisLine={false}
-                tickLine={false}
-                tickMargin={8}
-              />
+              <XAxis dataKey={xKey} {...axisProps} tickMargin={8} />
               <YAxis
-                stroke="#6b7499"
-                tick={{ fontSize: 10, fill: "#6b7499" }}
-                axisLine={false}
-                tickLine={false}
+                {...axisProps}
                 width={30}
                 domain={yDomain}
                 ticks={yTicks}
               />
               <Tooltip
-                contentStyle={{
-                  backgroundColor: "#1b2559",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  borderRadius: 8,
-                  color: "#fff",
-                  fontSize: 12,
-                }}
-                cursor={{ fill: "rgba(255,255,255,0.04)" }}
+                contentStyle={tooltipStyle}
+                cursor={{ fill: chartTokens.cursorFill }}
               />
               <Bar
                 dataKey="value"
