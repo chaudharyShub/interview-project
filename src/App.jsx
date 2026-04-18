@@ -8,7 +8,7 @@ function App() {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <div className="app">
+    <div className={`app ${collapsed ? "app--collapsed" : "app--expanded"}`}>
       <Sidebar collapsed={collapsed} />
       <div className="app__main">
         <TopBar onToggleSidebar={() => setCollapsed((c) => !c)} />

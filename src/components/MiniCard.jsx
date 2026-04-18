@@ -47,7 +47,7 @@ export default function MiniCard({
       </div>
 
       <div className="mini-card__chart">
-        <ResponsiveContainer width="100%" height={170}>
+        <ResponsiveContainer width="100%" height={170} debounce={200}>
           {type === "line" ? (
             <LineChart
               data={data}

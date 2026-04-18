@@ -1,6 +1,4 @@
-import { useState } from "react";
 import {
-  Heart,
   Clock,
   Image as ImageIcon,
   Grid,
@@ -10,11 +8,12 @@ import {
   Settings,
   BarChart3,
   Briefcase,
+  PieChart,
 } from "lucide-react";
 import "./Sidebar.css";
 
 const NAV_ITEMS = [
-  { icon: Heart, label: "Dashboard", active: true },
+  { icon: PieChart, label: "Dashboard", active: true },
   { icon: Clock, label: "History" },
   { icon: ImageIcon, label: "Media" },
   { icon: Grid, label: "Widgets" },
@@ -27,15 +26,19 @@ const NAV_ITEMS = [
 ];
 
 export default function Sidebar({ collapsed }) {
-  const [hovered, setHovered] = useState(false);
-  const expanded = !collapsed || hovered;
-
   return (
     <aside
-      className={`sidebar ${expanded ? "sidebar--expanded" : "sidebar--collapsed"}`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      className={`sidebar ${
+        collapsed ? "sidebar--collapsed" : "sidebar--expanded"
+      }`}
     >
+      <div className="sidebar__brand">
+        <span className="sidebar__brand-mark">
+          <p style={{ fontSize: "18px", fontWeight: "bold", color: "#2bc1a3" }}>SC</p>
+        </span>
+      </div>
+      <div className="sidebar__divider" />
+
       <nav className="sidebar__nav">
         {NAV_ITEMS.map(({ icon: Icon, label, active }) => (
           <button
@@ -43,6 +46,7 @@ export default function Sidebar({ collapsed }) {
             className={`sidebar__item ${active ? "sidebar__item--active" : ""}`}
             title={label}
           >
+            <span className="sidebar__dot" aria-hidden="true" />
             <span className="sidebar__icon">
               <Icon size={18} strokeWidth={2.25} />
             </span>

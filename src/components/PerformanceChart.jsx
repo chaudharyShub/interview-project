@@ -40,7 +40,7 @@ export default function PerformanceChart() {
       </div>
 
       <div className="perf-card__chart">
-        <ResponsiveContainer width="100%" height={230}>
+        <ResponsiveContainer width="100%" height={230} debounce={200}>
           <LineChart
             data={data}
             margin={{ top: 10, right: 20, left: 0, bottom: 0 }}
